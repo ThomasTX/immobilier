@@ -174,7 +174,7 @@ export default function App() {
     );
 
   const setSettings = (p: Partial<typeof cfg.settings>) => setCfg({ ...cfg, settings: { ...cfg.settings, ...p } });
-  const anyScore = Object.values(cfg.filters).some((f) => f.weight > 0) || cfg.destinations.some((d) => d.enabled && d.weight > 0);
+  const anyScore = data.indicators.some((i) => (cfg.filters[i.id]?.weight ?? 0) > 0) || cfg.destinations.some((d) => d.enabled && d.weight > 0);
 
   return (
     <div className="app">

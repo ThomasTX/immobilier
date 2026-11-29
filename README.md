@@ -9,14 +9,14 @@ Une application web qui croise **tous vos critères** pour trouver les communes,
   - Train : vrais horaires TGV, OUIGO, Intercités, TER, cars TER, RER et Transilien d'un mardi type, calculés dans le navigateur.
   - Vous indiquez une heure d'arrivée, une souplesse, et comment vous rejoignez la gare (à pied, à vélo, en voiture).
   - Plusieurs destinations sont possibles (travail, école, famille…), chacune éliminatoire ou simplement pondérée.
-- **Plus de 60 critères par commune**, tous filtrables (min/max, oui/non, catégories) et pondérables dans un score :
-  - prix DVF au m² (maisons, appartements) et leur évolution ;
-  - loyers, rendement locatif, taxe foncière ;
-  - location courte durée (Airbnb, via Inside Airbnb) ;
-  - gares, desserte, aéroports ;
-  - écoles, médecins, urgences, commerces, fibre, accès aux soins (APL) ;
-  - risques (inondation, argiles, séismes, radon, catastrophes naturelles…) ;
-  - altitude, littoral, délinquance, revenus, démographie…
+- **Une trentaine de critères essentiels par commune**, tous filtrables (min/max, oui/non, catégories) et pondérables dans un score :
+  - **Immobilier** : prix DVF au m² (maisons, appartements), loyer, rendement locatif, taxe foncière, revenu et rendement Airbnb (Inside Airbnb) ;
+  - **Transports** : distance à une gare et à une gare TGV ;
+  - **Services** : fibre, accès aux médecins (APL), distances à l'école, au collège, au lycée, au supermarché et aux urgences ;
+  - **Cadre de vie** : distance à la mer, altitude, ensoleillement ;
+  - **Risques** : inondation, argiles, feux de forêt, risque industriel, catastrophes naturelles ;
+  - **Sécurité** : cambriolages, violences ;
+  - **Population** : population, densité, revenu médian, chômage, résidences secondaires.
 - **Carte** : les communes sont colorées par score, par trajet ou par n'importe quel critère. Les communes exclues sont grisées.
   - Au survol : infobulle. Au clic : fiche complète, avec des liens vers les annonces (Leboncoin, Bien'ici…), les ventes DVF et Géorisques.
   - Fonds disponibles : plan clair, plan IGN, photos aériennes.
@@ -64,7 +64,7 @@ Le pipeline télécharge les sources open data (cache dans `pipeline/.cache/`). 
 | `build_geometry.py` | contours simplifiés | Etalab admin-express |
 | `build_communes.py` | fusion en un fichier pour l'app | — |
 
-Pour ajouter un critère, il suffit d'un script `pipeline/sources/<nom>.py` qui écrit `pipeline/out/<nom>.csv` (colonne `code_insee` + indicateurs) et `pipeline/indicators/<nom>.json` (métadonnées, voir `pipeline/common.py`). L'interface génère automatiquement filtres, pondération, coloration et fiche.
+Pour ajouter un critère, il suffit d'un script `pipeline/sources/<nom>.py` qui écrit `pipeline/out/<nom>.csv` (colonne `code_insee` + indicateurs) et `pipeline/indicators/<nom>.json` (métadonnées, voir `pipeline/common.py`). Ajoutez ensuite son id dans la liste `SELECTION` de `pipeline/build_communes.py` : l'interface génère automatiquement filtres, pondération, coloration et fiche. Une soixantaine d'indicateurs plus secondaires (nombre d'équipements, climat détaillé, radon, sismicité…) sont déjà calculés dans `pipeline/out/` et peuvent être réactivés ainsi.
 
 ### Location courte durée
 

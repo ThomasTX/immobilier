@@ -55,7 +55,7 @@ export function CriteriaPanel({
     const cur = filters[id] ?? { weight: 0 };
     onChange({ ...filters, [id]: { ...cur, ...patch } });
   };
-  const nActive = Object.values(filters).filter((f) => filterActive(f) || f.weight > 0).length;
+  const nActive = data.indicators.filter((i) => filterActive(filters[i.id]) || (filters[i.id]?.weight ?? 0) > 0).length;
 
   return (
     <div className="panel">
